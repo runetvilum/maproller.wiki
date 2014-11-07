@@ -214,6 +214,19 @@ Der oprettes tre servere bigcouch1, bigcouch2 og bigcouch3, ubuntu 12.04.5 x64
 # Proxy
 Der oprettes to servere så der er en failover, proxy1 og proxy2 med ubuntu 14.10 x64.
 
+Opret navne på servere
+
+    nano /etc/hosts
+
+### /etc/hosts
+```
+xxx.xxx.xxx mbtiles1
+xxx.xxx.xxx mbtiles2
+xxx.xxx.xxx bigcouch1
+xxx.xxx.xxx bigcouch2
+xxx.xxx.xxx bigcouch3
+```
+
 Installer HAProxy:
 
     apt-get install haproxy
