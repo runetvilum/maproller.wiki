@@ -154,7 +154,7 @@ nano config.json
 ### tilestream/config.json
 ```
 {
-  "host": ["*.tilestream.maproller.org"],
+  "host": ["*.tilestream.kosgis.dk"],
   "tilePort": 8888,
   "uiPort": 8888,
   "tiles": "/mnt/gluster/tiles",
