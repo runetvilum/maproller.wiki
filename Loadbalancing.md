@@ -30,6 +30,7 @@
 Aller servere oprettes som udgangspunkt hos DigitalOcean i region ams2 (Amsterdam 2) image type $20/mo med private network enabled og ssh key: addin.dk
 
 Password ændres på alle servere:
+
     passwd
 
 # MBTiles cluster
