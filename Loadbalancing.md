@@ -222,7 +222,7 @@ Rediger konfigurationen så HAProxy er aktiveret:
 
     nano /etc/default/haproxy
 
-## /etc/default/haproxy
+### /etc/default/haproxy
 ```
 # Defaults file for HAProxy
 #
@@ -245,7 +245,7 @@ Rediger konfigurations filen:
 
     nano /etc/haproxy/haproxy.cfg
 
-## haproxy.cfg
+### haproxy.cfg
 ```
 global
         maxconn 512
@@ -287,7 +287,7 @@ For at Starte HAProxy manuelt
 
     service haproxy start
 
-### Firewall
+## Firewall
 Tillad adgang på port 80 og kun ssh adgang fra din ip-adresse (udskift myip med din ip-adresse).
 ```
 sudo iptables -P INPUT ACCEPT
