@@ -115,7 +115,10 @@ nano config.json
 }
 ```
 > bemærk i haproxy skal der indsættes:
-> reqirep ^Host: Host:\ 127.0.0.1
+```
+reqirep ^Host: Host:\ 127.0.0.1
+```
+
 Start TileStream automatisk med et upstart script:
     nano /etc/init/tilestream.conf
 #### /etc/init/tilestream.conf
