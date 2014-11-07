@@ -37,7 +37,7 @@ Password ændres på alle servere:
 Vi vil lagre MBTiles redundant på to servere.
 Der oprettes to servere mbiles1 og mbtiles2 med backup enabled på mbtiles2. Der vælges ubuntu 14.10 x64.
 
-### Firewall
+## Firewall
 Tillad kun ssh adgang fra din ip-adresse (udskift myip med din ip-adresse).
 ```
 sudo iptables -P INPUT ACCEPT
@@ -65,7 +65,7 @@ Hvis du ændrer i firewall opsætningen så brug kommandoerne:
 iptables-restore < /etc/iptables/rules.v4
 ip6tables-save > /etc/iptables/rules.v6
 ```
-### gluster
+## gluster
 Installer gluster:
 
     apt-get install glusterfs-server
@@ -135,7 +135,55 @@ exec start wait-for-state WAIT_FOR=static-network-up WAITER=mounting-glusterfs
 ```
 exec start wait-for-state WAIT_FOR=networking WAITER=mounting-glusterfs-$MOUNTPOINT
 ```
+## TileStream
+TileStream kræver node.js version 0.8
+```
+curl https://raw.githubusercontent.com/creationix/nvm/v0.16.0/install.sh | bash
+source ~/.profile
+nvm install 0.8.28
+```
+Hent TileStream
+```
+git clone https://github.com/mapbox/tilestream.git
+cd tilestream
+npm install
+nano config.json
+```
+### tilestream/config.json
+```
+{
+  "host": ["*.tilestream.maproller.org"],
+  "tilePort": 8888,
+  "uiPort": 8888,
+  "tiles": "/mnt/gluster/tiles",
+  "subdomains": "a,b,c"
+}
+```
+> bemærk i haproxy skal der indsættes:
+```
+reqirep ^Host: Host:\ 127.0.0.1
+```
 
+Start TileStream automatisk med et upstart script:
+    nano /etc/init/tilestream.conf
+#### /etc/init/tilestream.conf
+```
+# tilestream.conf
+
+description "A high performance tile server and simple web viewer for MBTiles files."
+env PATH=/root/.nvm/v0.8.28/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+start on stopped networking
+stop on runlevel [016]
+
+limit nofile 1000000 1000000
+
+script
+  chdir /root/tilestream
+  NODE_ENV=production exec node ./index.js start --config config.json  
+end script
+
+respawn
+```
 
     
 
@@ -223,54 +271,4 @@ Gem firewall opsætningen
 sudo apt-get install iptables-persistent
 iptables-restore < /etc/iptables/rules.v4
 ip6tables-save > /etc/iptables/rules.v6
-```
-# Application
-## TileStream
-TileStream kræver node.js version 0.8
-```
-curl https://raw.githubusercontent.com/creationix/nvm/v0.16.0/install.sh | bash
-source ~/.profile
-nvm install 0.8.28
-```
-Hent TileStream
-```
-git clone https://github.com/mapbox/tilestream.git
-cd tilestream
-npm install
-nano config.json
-```
-### tilestream/config.json
-```
-{
-  "host": ["*.tilestream.maproller.org"],
-  "tilePort": 8888,
-  "uiPort": 8888,
-  "tiles": "/mnt/gluster/tiles",
-  "subdomains": "a,b,c"
-}
-```
-> bemærk i haproxy skal der indsættes:
-```
-reqirep ^Host: Host:\ 127.0.0.1
-```
-
-Start TileStream automatisk med et upstart script:
-    nano /etc/init/tilestream.conf
-#### /etc/init/tilestream.conf
-```
-# tilestream.conf
-
-description "A high performance tile server and simple web viewer for MBTiles files."
-env PATH=/root/.nvm/v0.8.28/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-start on stopped networking
-stop on runlevel [016]
-
-limit nofile 1000000 1000000
-
-script
-  chdir /root/tilestream
-  NODE_ENV=production exec node ./index.js start --config config.json  
-end script
-
-respawn
 ```
