@@ -87,11 +87,26 @@ Check status fra mbtiles2
 
     gluster peer status
 
-Opret bibliotek til at dele filer:  
-    mkdir /gluster-storage  
-Opret forbindelse:  
-    sudo gluster volume create volume1 replica 2 transport tcp 10.129.147.228:/gluster-storage 10.129.147.227:/gluster-storage  
-mkdir /mnt/gluster
+Opret bibliotek til at dele filer:
+
+    mkdir /gluster-storage
+
+Opret forbindelse:
+
+    sudo gluster volume create volume1 replica 2 transport tcp mbtiles1:/gluster-storage mbtiles2:/gluster-storage
+
+Opret et mount sted på begge servere:
+ 
+    mkdir /mnt/gluster
+
+Mount på server mbtiles1:
+
+    mount -t glusterfs mbtiles1:/volume1 /mnt/gluster
+
+Mount på server mbtiles2:
+
+    mount -t glusterfs mbtiles2:/volume1 /mnt/gluster
+
 # CouchDB cluster
 Data lagres redundant i et BigCouch cluster. Der anvendes tre nodes (servere) med standard indstillingerne:
 * q=8, databaser splittes op i 8 dele som fordeles i clustered
