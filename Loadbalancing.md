@@ -1,21 +1,16 @@
 # Design
                     _________        _________
-    Loadbalancing  | HAProxy |      | HAProxy |
+    Proxy          | HAProxy |      | HAProxy |
                    |_________|      |_________|
-                        ||               ||
-    --------------------\/---------------\/-------------
-                   ____________     ____________
-    Application   | node.js    |   | node.js    |
-                  | TileStream |   | TileStream |
-                  |____________|   |____________|
                         ||               ||
     --------------------\/---------------\/-------------
                      ___   ___   ___
     CouchDB cluster | 1 | | 2 | | 3 |
                     |___| |___| |___|
-                     ___   ___
-    MBTiles cluster | 1 | | 2 |
-                    |___| |___|
+                     ____________   ____________
+                    | TileStream | | TileStream |
+    MBTiles cluster |     1      | |     2      |
+                    |____________| |____________|
 # Servers
 * proxy1.kosgis.dk
 * proxy2.kosgis.dk
@@ -211,6 +206,14 @@ Dette sikre at én node kan lukkes ned uden det påvirker løsningen.
 
 Der oprettes tre servere bigcouch1, bigcouch2 og bigcouch3, ubuntu 12.04.5 x64
 
+## BigCouch
+Installer BigCouch
+```
+echo "deb http://packages.cloudant.com/ubuntu `lsb_release -cs` main" | tee /etc/apt/sources.list.d/cloudant.list
+apt-get update
+apt-get upgrade
+apt-get install -y bigcouch git build-essential
+```
 # Proxy
 Der oprettes to servere så der er en failover, proxy1 og proxy2 med ubuntu 14.10 x64.
 
