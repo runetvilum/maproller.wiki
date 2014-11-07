@@ -97,7 +97,7 @@ Opret forbindelse:
 
 Start volume1:
 
-  gluster volume start volume1
+    gluster volume start volume1
 
 Opret et mount sted på begge servere:
  
