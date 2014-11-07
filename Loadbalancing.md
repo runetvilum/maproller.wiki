@@ -189,7 +189,15 @@ end script
 respawn
 ```
 
-    
+TileStream start nu automatisk ved genstart.
+
+For at starte manuelt:
+
+    start tilestream
+
+Se log fil:
+
+    cat /var/log/upstart/tilestream.log    
 
 
 # CouchDB cluster
