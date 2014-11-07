@@ -243,6 +243,38 @@ apt-get install git
 apt-get install build-essential
 apt-get install bigcouch
 ```
+Rediger konfigurations filer.
+
+    nano /opt/bigcouch/etc/vm.args
+
+Tilføj den private ip-adresse på serveren.
+
+### /opt/bigcouch/etc/vm.args
+```
+# Each node in the system must have a unique name.  A name can be short
+# (specified using -sname) or it can by fully qualified (-name).  There can be
+# no communication between nodes running with the -sname flag and those running
+# with the -name flag.
+-name bigcouch@private_ip
+
+# All nodes must share the same magic cookie for distributed Erlang to work.
+# Comment out this line if you synchronized the cookies by other means (using
+# the ~/.erlang.cookie file, for example).
+-setcookie monster
+
+# Tell SASL not to log progress reports
+-sasl errlog_type error
+
+# Use kernel poll functionality if supported by emulator
++K true
+
+# Start a pool of asynchronous IO threads
++A 16
+
+# Comment this line out to enable the interactive Erlang shell on startup
++Bd -noinput
+```
+
 # Proxy
 Der oprettes to servere så der er en failover, proxy1 og proxy2 med ubuntu 14.10 x64.
 
