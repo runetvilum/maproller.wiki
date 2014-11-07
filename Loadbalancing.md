@@ -111,6 +111,30 @@ Mount på server mbtiles2:
 
     mount -t glusterfs mbtiles2:/volume1 /mnt/gluster
 
+Automount ved genstart af serveren:
+    nano /etc/fstab
+
+### /etc/fstab (mbtiles1)
+
+    mbtiles1:/volume1 /mnt/gluster glusterfs defaults,_netdev 0 0
+
+### /etc/fstab (mbtiles2)
+
+    mbtiles2:/volume1 /mnt/gluster glusterfs defaults,_netdev 0 0
+
+Hack for automount:
+
+    nano /etc/init/mounting-glusterfs.conf
+
+### /etc/init/mounting-glusterfs.conf (Ubuntu 14)
+
+    exec start wait-for-state WAIT_FOR=networking WAITER=mounting-glusterfs-$MOUNTPOINT
+
+### /etc/init/mounting-glusterfs.conf (Ubuntu 12)
+
+    exec start wait-for-state WAIT_FOR=static-network-up WAITER=mounting-glusterfs
+
+
 # CouchDB cluster
 Data lagres redundant i et BigCouch cluster. Der anvendes tre nodes (servere) med standard indstillingerne:
 * q=8, databaser splittes op i 8 dele som fordeles i clustered
