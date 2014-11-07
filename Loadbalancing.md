@@ -67,6 +67,7 @@ ip6tables-save > /etc/iptables/rules.v6
 ```
 ### gluster
 Installer gluster:
+
     apt-get install glusterfs-server
 
 # CouchDB cluster
