@@ -211,16 +211,41 @@ Dette sikre at én node kan lukkes ned uden det påvirker løsningen.
 
 Der oprettes tre servere bigcouch1, bigcouch2 og bigcouch3, ubuntu 12.04.5 x64
 
-# Loadbalancing
-Opret en ubuntu server hos DigitalOcean region ams2 og private network
+# Proxy
+Der oprettes to servere så der er en failover, proxy1 og proxy2 med ubuntu 14.10 x64.
+
+Installer HAProxy:
+
+    apt-get install haproxy
+
+Rediger konfigurationen så HAProxy er aktiveret:
+
+    nano /etc/default/haproxy
+
+## /etc/default/haproxy
 ```
-apt-get install haproxy
-nano /etc/default/haproxy
+# Defaults file for HAProxy
+#
+# This is sourced by both, the initscript and the systemd unit file, so do not
+# treat it as a shell script fragment.
+
+# Change the config file location if needed
+#CONFIG="/etc/haproxy/haproxy.cfg"
+
+# Add extra flags here, see haproxy(1) for a few options
+#EXTRAOPTS="-de -m 16"
 ENABLED=1
-mv /etc/haproxy/haproxy.cfg{,.original}
-nano /etc/haproxy/haproxy.cfg
 ```
-#### haproxy.cfg
+
+Lav en backup af konfigurations filen:
+
+    mv /etc/haproxy/haproxy.cfg{,.original}
+
+Rediger konfigurations filen:
+
+    nano /etc/haproxy/haproxy.cfg
+
+## haproxy.cfg
 ```
 global
         maxconn 512
@@ -255,6 +280,11 @@ backend couchdbs
         server couch1 10.129.173.106:5984 check inter 5s
         server couch2 10.129.174.73:5984 check inter 5s
 ```
+
+HAProxy starter automisk ved genstart.
+
+For at Starte HAProxy manuelt
+
     service haproxy start
 
 ### Firewall
