@@ -79,6 +79,19 @@ Opret navne på servere
 xxx.xxx.xxx mbtiles1.kosgis.dk mbtiles1
 xxx.xxx.xxx mbtiles2.kosgis.dk mbtiles2
 ```
+Opret forbindelse fra mbtiles1 til mbtiles2:
+
+    gluster peer probe mbtiles2
+
+Check status fra mbtiles2
+
+    gluster peer status
+
+Opret bibliotek til at dele filer:  
+    mkdir /gluster-storage  
+Opret forbindelse:  
+    sudo gluster volume create volume1 replica 2 transport tcp 10.129.147.228:/gluster-storage 10.129.147.227:/gluster-storage  
+mkdir /mnt/gluster
 # CouchDB cluster
 Data lagres redundant i et BigCouch cluster. Der anvendes tre nodes (servere) med standard indstillingerne:
 * q=8, databaser splittes op i 8 dele som fordeles i clustered
