@@ -145,7 +145,7 @@ nvm install 0.8.28
 ```
 Hent TileStream
 ```
-apt-get install git
+apt-get install -y git build-essential 
 git clone https://github.com/mapbox/tilestream.git
 cd tilestream
 npm install
