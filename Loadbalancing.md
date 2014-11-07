@@ -212,7 +212,9 @@ Installer BigCouch
 echo "deb http://packages.cloudant.com/ubuntu `lsb_release -cs` main" | tee /etc/apt/sources.list.d/cloudant.list
 apt-get update
 apt-get upgrade
-apt-get install -y bigcouch git build-essential
+apt-get install git
+apt-get install build-essential
+apt-get install bigcouch
 ```
 # Proxy
 Der oprettes to servere så der er en failover, proxy1 og proxy2 med ubuntu 14.10 x64.
