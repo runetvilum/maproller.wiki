@@ -17,7 +17,7 @@
     MBTiles lager   | 1 | | 2 |
                     |___| |___|
 ## Loadbalancing
-Opret en ubuntu server hos DigitalOcean region ams2
+Opret en ubuntu server hos DigitalOcean region ams2 og private network
 ```
 apt-get install haproxy
 nano /etc/default/haproxy
@@ -63,6 +63,7 @@ backend couchdbs
     service haproxy start
 
 ### Firewall
+Tillad adgang på port 80 og kun ssh adgang fra din ip-adresse (udskift myip med din ip-adresse).
 ```
 sudo iptables -P INPUT ACCEPT
 sudo iptables -P OUTPUT ACCEPT
@@ -81,5 +82,11 @@ sudo iptables -A OUTPUT -o eth1 -j ACCEPT
 sudo iptables -P INPUT DROP
 sudo iptables -P OUTPUT DROP
 sudo iptables -P FORWARD DROP
+```
+Gem firewall opsætningen
+```
+sudo apt-get install iptables-persistent
+iptables-restore < /etc/iptables/rules.v4
+ip6tables-save > /etc/iptables/rules.v6
 ```
 ## Application
