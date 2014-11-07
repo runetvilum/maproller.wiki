@@ -17,17 +17,21 @@
     MBTiles lager   | 1 | | 2 |
                     |___| |___|
 ## Loadbalancing
-    apt-get install haproxy
-    nano /etc/default/haproxy
-    ENABLED=1
-    mv /etc/haproxy/haproxy.cfg{,.original}
-    nano /etc/haproxy/haproxy.cfg
+Opret en ubuntu server hos DigitalOcean region ams2
+```
+apt-get install haproxy
+nano /etc/default/haproxy
+ENABLED=1
+mv /etc/haproxy/haproxy.cfg{,.original}
+nano /etc/haproxy/haproxy.cfg
+```
 #### haproxy.cfg
-    global
+```
+global
         maxconn 512
         spread-checks 5
 
-    defaults
+defaults
         mode http
         log global
         monitor-uri /_haproxy_health_check
@@ -46,17 +50,16 @@
         stats scope .
         stats uri /_stats
 
-    frontend http-in
+frontend http-in
          # This requires HAProxy 1.5.x
          # bind *:$HAPROXY_PORT
          bind *:80
          default_backend couchdbs
 
-    backend couchdbs
+backend couchdbs
         server couch1 10.129.173.106:5984 check inter 5s
         server couch2 10.129.174.73:5984 check inter 5s
-
-
+```
     service haproxy start
 
 ### Firewall
@@ -65,8 +68,8 @@ sudo iptables -P INPUT ACCEPT
 sudo iptables -P OUTPUT ACCEPT
 sudo iptables -P FORWARD ACCEPT
 sudo iptables -F
-sudo iptables -A INPUT -p tcp -s 188.178.222.138 --dport 22 -i eth0 -j ACCEPT
-sudo iptables -A OUTPUT -p tcp -d 188.178.222.138 --sport 22 -o eth0 -m state --state ESTABLISHED -j ACCEPT
+sudo iptables -A INPUT -p tcp -s myip --dport 22 -i eth0 -j ACCEPT
+sudo iptables -A OUTPUT -p tcp -d myip --sport 22 -o eth0 -m state --state ESTABLISHED -j ACCEPT
 sudo iptables -A INPUT -i lo -j ACCEPT
 sudo iptables -A OUTPUT -o lo -j ACCEPT
 sudo iptables -I OUTPUT -o eth0 -d 0.0.0.0/0 -j ACCEPT
