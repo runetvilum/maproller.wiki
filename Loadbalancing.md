@@ -65,6 +65,17 @@ ip6tables-save > /etc/iptables/rules.v6
 Installer gluster:
     apt-get install glusterfs-server
 
+# CouchDB cluster
+Data lagres redundant i et BigCouch cluster. Der anvendes tre nodes (servere) med standard indstillingerne:
+* q=8, databaser splittes op i 8 dele som fordeles i clustered
+* n=3, der lagres tre kopier af data, en på hver node
+* w=2, der skal lagres to kopier før der returneres OK
+* r=2, der skal læses to kopier før der returneres OK
+
+Dette sikre at én node kan lukkes ned uden det påvirker løsningen.
+
+Der oprettes tre servere bigcouch1, bigcouch2 og bigcouch3, ubuntu 12.04.5 x64
+
 # Loadbalancing
 Opret en ubuntu server hos DigitalOcean region ams2 og private network
 ```
