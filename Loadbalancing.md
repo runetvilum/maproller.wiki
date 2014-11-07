@@ -205,7 +205,34 @@ Data lagres redundant i et BigCouch cluster. Der anvendes tre nodes (servere) me
 Dette sikre at én node kan lukkes ned uden det påvirker løsningen.
 
 Der oprettes tre servere bigcouch1, bigcouch2 og bigcouch3, ubuntu 12.04.5 x64
-
+## Firewall
+Tillad kun ssh adgang fra din ip-adresse (udskift myip med din ip-adresse).
+```
+sudo iptables -P INPUT ACCEPT
+sudo iptables -P OUTPUT ACCEPT
+sudo iptables -P FORWARD ACCEPT
+sudo iptables -F
+sudo iptables -A INPUT -p tcp -s myip --dport 22 -i eth0 -j ACCEPT
+sudo iptables -A OUTPUT -p tcp -d myip --sport 22 -o eth0 -m state --state ESTABLISHED -j ACCEPT
+sudo iptables -A INPUT -i lo -j ACCEPT
+sudo iptables -A OUTPUT -o lo -j ACCEPT
+sudo iptables -I OUTPUT -o eth0 -d 0.0.0.0/0 -j ACCEPT
+sudo iptables -I INPUT -i eth0 -m state --state ESTABLISHED,RELATED -j ACCEPT
+sudo iptables -A INPUT -i eth1 -j ACCEPT
+sudo iptables -A OUTPUT -o eth1 -j ACCEPT
+sudo iptables -P INPUT DROP
+sudo iptables -P OUTPUT DROP
+sudo iptables -P FORWARD DROP
+```
+Gem firewall opsætningen
+```
+sudo apt-get install iptables-persistent
+```
+Hvis du ændrer i firewall opsætningen så brug kommandoerne:
+```
+iptables-restore < /etc/iptables/rules.v4
+ip6tables-save > /etc/iptables/rules.v6
+```
 ## BigCouch
 Installer BigCouch
 ```
