@@ -247,6 +247,18 @@ Rediger konfigurations filen:
 
 ### haproxy.cfg
 ```
+# Licensed under the Apache License, Version 2.0 (the "License"); you may not
+# use this file except in compliance with the License. You may obtain a copy of
+# the License at
+#
+#   http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+# WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+# License for the specific language governing permissions and limitations under
+# the License.
+
 global
         maxconn 512
         spread-checks 5
@@ -274,11 +286,63 @@ frontend http-in
          # This requires HAProxy 1.5.x
          # bind *:$HAPROXY_PORT
          bind *:80
-         default_backend couchdbs
+         #acl couchdb path_beg /couchdb
+         #acl www hdr_dom(Host) -i maproller.org
+         acl lucene path_beg /_fti
+         acl users path_beg /users
+         acl api path_beg /api
+         #use_backend maproller if www !api !couchdb
+         #use_backend couchdblucene if { path_beg /_fti }
+         #use_backend couchdbapi if  { path_beg /api }
+         acl tilestream hdr_dom(Host) -i tilestream.maproller.org
+         #use_backend tilestream if  { path_beg /tilestream }
+         use_backend tilestream if  tilestream
+         use_backend couchdbapi if  api
+         use_backend couchdblucene if  lucene
+         use_backend couchdbusers if  users
 
-backend couchdbs
-        server couch1 10.129.173.106:5984 check inter 5s
-        server couch2 10.129.174.73:5984 check inter 5s
+         default_backend couchdb
+         #default_backend tilestream
+
+#backend maproller
+#         reqrep ^([^\ :]*)\ /(.*)     \1\ /www/_design/app/_rewrite/\2 
+#         server couchdb1 10.129.174.73:5984 check inter 5s
+#         server couchdb2 10.129.173.106:5984 check inter 5s
+backend couchdb
+         #acl isCouchdb path_beg /couchdb
+         reqrep ^([^\ :]*)\ /(.*)              \1\ /www/_design/app/_rewrite/\2  unless { path_beg /couchdb  } 
+         reqrep ^([^\ :]*)\ /couchdb[/]?(.*)   \1\ /\2  if { path_beg /couchdb }
+#         server couchdb1 10.129.174.73:5984 check inter 5s
+#         server couchdb2 10.129.173.106:5984 check inter 5s
+         server bigcouch1 10.129.147.228:5984 check inter 5s
+         server bigcouch2 10.129.147.227:5984 check inter 5s
+
+backend couchdblucene
+#         server couchdb1 10.129.174.73:5986 check inter 5s
+#         server couchdb2 10.129.173.106:5986 check inter 5s
+         server bigcouch1 10.129.147.228:5986 check inter 5s
+         server bigcouch2 10.129.147.227:5986 check inter 5s
+
+backend couchdbusers
+         reqrep ^([^\ :]*)\ /users[/]?(.*)   \1\ /\2  if { path_beg /users }
+#         server couchdb1 10.129.174.73:5986 check inter 5s
+#         server couchdb2 10.129.173.106:5986 check inter 5s
+         server bigcouch1 10.129.147.228:5986 check inter 5s
+         server bigcouch2 10.129.147.227:5986 check inter 5s
+
+backend couchdbapi
+#         server couchdb1 10.129.174.73:4000 check inter 5s
+#         server couchdb2 10.129.173.106:4000 check inter 5s
+         server bigcouch1 10.129.147.228:4000 check inter 5s
+         server bigcouch2 10.129.147.227:4000 check inter 5s
+
+backend tilestream
+         #reqirep ^Host: Host:\ 127.0.0.1
+         #reqrep ^([^\ :]*)\ /tilestream[/]?(.*)   \1\ /\2
+#         server couchdb1 10.129.174.73:8888 check inter 5s
+#         server couchdb2 10.129.173.106:8888 check inter 5s
+         server bigcouch1 10.129.147.228:8888 check inter 5s
+         server bigcouch2 10.129.147.227:8888 check inter 5s
 ```
 
 HAProxy starter automisk ved genstart.
