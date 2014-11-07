@@ -247,7 +247,7 @@ Rediger konfigurations filer.
 
     nano /opt/bigcouch/etc/vm.args
 
-Tilføj den private ip-adresse på serveren.
+Tilføj den private ip-adresse på serveren og udskift monster med din egen secret.
 
 ### /opt/bigcouch/etc/vm.args
 ```
@@ -289,6 +289,14 @@ secret = uuid
 [httpd_global_handlers]
 _fti = {couch_httpd_proxy, handle_proxy_req, <<"http://127.0.0.1:5985">>}
 ```
+
+Genstart BigCouch:
+
+    sv restart bigcouch
+
+Tilføj node 2 og 3 til node 1:
+
+    curl -X PUT http://localhost:5986/nodes/bigcouch@private_ip -d {}
 
 # Proxy
 Der oprettes to servere så der er en failover, proxy1 og proxy2 med ubuntu 14.10 x64.
