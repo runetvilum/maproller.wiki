@@ -123,18 +123,18 @@ Automount ved genstart af serveren:
 
     mbtiles2:/volume1 /mnt/gluster glusterfs defaults,_netdev 0 0
 
-> Automount virker i ubuntu 14.10, men skal hackes lidt 14.04 og 12.04
-
-    nano /etc/init/mounting-glusterfs.conf
-
+> ### Automount virker i ubuntu 14.10, men skal hackes lidt 14.04 og 12.04
+```
+nano /etc/init/mounting-glusterfs.conf
+```
 ### /etc/init/mounting-glusterfs.conf (Ubuntu 12)
-
-    exec start wait-for-state WAIT_FOR=static-network-up WAITER=mounting-glusterfs
-
+```
+exec start wait-for-state WAIT_FOR=static-network-up WAITER=mounting-glusterfs
+```
 ### /etc/init/mounting-glusterfs.conf (Ubuntu 14)
-
-    exec start wait-for-state WAIT_FOR=networking WAITER=mounting-glusterfs-$MOUNTPOINT
-
+```
+exec start wait-for-state WAIT_FOR=networking WAITER=mounting-glusterfs-$MOUNTPOINT
+```
 
 
     
