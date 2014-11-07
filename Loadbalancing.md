@@ -274,6 +274,15 @@ Tilføj den private ip-adresse på serveren.
 # Comment this line out to enable the interactive Erlang shell on startup
 +Bd -noinput
 ```
+Tilføj admin konto med et password:
+
+    nano /opt/bigcouch/etc/local.ini
+
+### /opt/bigcouch/etc/local.ini
+```
+[admins]
+admin = password
+```
 
 # Proxy
 Der oprettes to servere så der er en failover, proxy1 og proxy2 med ubuntu 14.10 x64.
