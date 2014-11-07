@@ -17,3 +17,8 @@
     MBTiles lager   | 1 | | 2 |
                     |___| |___|
 ## Loadbalancing
+> apt-get install haproxy
+nano /etc/default/haproxy
+ENABLED=1
+mv /etc/haproxy/haproxy.cfg{,.original}
+nano /etc/haproxy/haproxy.cfg
