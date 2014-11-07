@@ -239,8 +239,7 @@ Installer BigCouch
 echo "deb http://packages.cloudant.com/ubuntu `lsb_release -cs` main" | tee /etc/apt/sources.list.d/cloudant.list
 apt-get update
 apt-get upgrade
-apt-get install git
-apt-get install build-essential
+apt-get install -y git build-essential
 apt-get install bigcouch
 ```
 Rediger konfigurations filer.
