@@ -167,7 +167,9 @@ reqirep ^Host: Host:\ 127.0.0.1
 ```
 
 Start TileStream automatisk med et upstart script:
+
     nano /etc/init/tilestream.conf
+
 #### /etc/init/tilestream.conf
 ```
 # tilestream.conf
