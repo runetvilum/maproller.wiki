@@ -70,6 +70,15 @@ Installer gluster:
 
     apt-get install glusterfs-server
 
+Opret navne på servere
+
+    nano /etc/hosts
+
+### /etc/hosts
+```
+xxx.xxx.xxx mbtiles1.kosgis.dk mbtiles1
+xxx.xxx.xxx mbtiles2.kosgis.dk mbtiles2
+```
 # CouchDB cluster
 Data lagres redundant i et BigCouch cluster. Der anvendes tre nodes (servere) med standard indstillingerne:
 * q=8, databaser splittes op i 8 dele som fordeles i clustered
