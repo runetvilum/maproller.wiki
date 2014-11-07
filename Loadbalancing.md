@@ -103,11 +103,11 @@ Opret et mount sted på begge servere:
  
     mkdir /mnt/gluster
 
-Mount på server mbtiles1:
+Test mount på server mbtiles1:
 
     mount -t glusterfs mbtiles1:/volume1 /mnt/gluster
 
-Mount på server mbtiles2:
+Test mount på server mbtiles2:
 
     mount -t glusterfs mbtiles2:/volume1 /mnt/gluster
 
@@ -123,6 +123,7 @@ Automount ved genstart af serveren:
 
     mbtiles2:/volume1 /mnt/gluster glusterfs defaults,_netdev 0 0
 
+> ### Kun ubuntu 12.04 og 14.04
 Hack for automount:
 
     nano /etc/init/mounting-glusterfs.conf
