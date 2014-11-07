@@ -14,7 +14,7 @@
     CouchDB cluster | 1 | | 2 | | 3 |
                     |___| |___| |___|
                      ___   ___
-    MBTiles lager   | 1 | | 2 |
+    MBTiles cluster | 1 | | 2 |
                     |___| |___|
 # Servers
 * proxy1.kosgis.dk
@@ -26,10 +26,13 @@
 * bigcouch3.kosgis.dk
 * mbtiles1.kosgis.dk
 * mbtiles2.kosgis.dk
-Aller servere oprettes som udgangspunkt hos DigitalOcean i region ams2 (Amsterdam 2) image type $20/mo
-# MBTiles lager
+
+Aller servere oprettes som udgangspunkt hos DigitalOcean i region ams2 (Amsterdam 2) image type $20/mo med private network enabled og ssh key: addin.dk
+
+# MBTiles cluster
 Vi vil lagre MBTiles redundant på to servere.
-Der oprettes to servere mbiles1, mbtiles2 i region ams 2 med private network og backup enabled på den ene server.
+Der oprettes to servere mbiles1 og mbtiles2 med backup enabled på mbtiles2. Der vælges ubuntu 14.10 x64.
+
 ### Firewall
 Tillad kun ssh adgang fra din ip-adresse (udskift myip med din ip-adresse).
 ```
