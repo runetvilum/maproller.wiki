@@ -123,18 +123,20 @@ Automount ved genstart af serveren:
 
     mbtiles2:/volume1 /mnt/gluster glusterfs defaults,_netdev 0 0
 
-> ### Kun ubuntu 12.04 og 14.04
-Hack for automount:
-
-    nano /etc/init/mounting-glusterfs.conf
-
+> ### ubuntu 12.04
+```
+nano /etc/init/mounting-glusterfs.conf
+```
+```
+exec start wait-for-state WAIT_FOR=static-network-up WAITER=mounting-glusterfs
+```
 ### /etc/init/mounting-glusterfs.conf (Ubuntu 14)
 
     exec start wait-for-state WAIT_FOR=networking WAITER=mounting-glusterfs-$MOUNTPOINT
 
 ### /etc/init/mounting-glusterfs.conf (Ubuntu 12)
 
-    exec start wait-for-state WAIT_FOR=static-network-up WAITER=mounting-glusterfs
+    
 
 
 # CouchDB cluster
