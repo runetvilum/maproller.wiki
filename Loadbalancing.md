@@ -112,6 +112,7 @@ Mount på server mbtiles2:
     mount -t glusterfs mbtiles2:/volume1 /mnt/gluster
 
 Automount ved genstart af serveren:
+
     nano /etc/fstab
 
 ### /etc/fstab (mbtiles1)
