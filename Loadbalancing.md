@@ -93,7 +93,11 @@ Opret bibliotek til at dele filer:
 
 Opret forbindelse:
 
-    sudo gluster volume create volume1 replica 2 transport tcp mbtiles1:/gluster-storage mbtiles2:/gluster-storage
+    sudo gluster volume create volume1 replica 2 transport tcp mbtiles1:/gluster-storage mbtiles2:/gluster-storage force
+
+Start volume1:
+
+  gluster volume start volume1
 
 Opret et mount sted på begge servere:
  
