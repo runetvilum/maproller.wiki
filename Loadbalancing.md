@@ -274,7 +274,7 @@ Tilføj den private ip-adresse på serveren.
 # Comment this line out to enable the interactive Erlang shell on startup
 +Bd -noinput
 ```
-Tilføj admin konto med et password:
+Tilføj admin konto, udskift password med dit password, udskift uuid med en ny universal unique identifier:
 
     nano /opt/bigcouch/etc/local.ini
 
@@ -282,6 +282,12 @@ Tilføj admin konto med et password:
 ```
 [admins]
 admin = password
+
+[couch_httpd_auth]
+secret = uuid
+
+[httpd_global_handlers]
+_fti = {couch_httpd_proxy, handle_proxy_req, <<"http://127.0.0.1:5985">>}
 ```
 
 # Proxy
