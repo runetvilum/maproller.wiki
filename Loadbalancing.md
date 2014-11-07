@@ -16,7 +16,53 @@
                      ___   ___
     MBTiles lager   | 1 | | 2 |
                     |___| |___|
-## Loadbalancing
+# Servers
+* proxy1.kosgis.dk
+* proxy2.kosgis.dk
+* app1.kosgis.dk
+* app2.kosgis.dk
+* bigcouch1.kosgis.dk
+* bigcouch2.kosgis.dk
+* bigcouch3.kosgis.dk
+* mbtiles1.kosgis.dk
+* mbtiles2.kosgis.dk
+Aller servere oprettes som udgangspunkt hos DigitalOcean i region ams2 (Amsterdam 2) image type $20/mo
+# MBTiles lager
+Vi vil lagre MBTiles redundant på to servere.
+Der oprettes to servere mbiles1, mbtiles2 i region ams 2 med private network og backup enabled på den ene server.
+### Firewall
+Tillad kun ssh adgang fra din ip-adresse (udskift myip med din ip-adresse).
+```
+sudo iptables -P INPUT ACCEPT
+sudo iptables -P OUTPUT ACCEPT
+sudo iptables -P FORWARD ACCEPT
+sudo iptables -F
+sudo iptables -A INPUT -p tcp -s 188.178.222.138 --dport 22 -i eth0 -j ACCEPT
+sudo iptables -A OUTPUT -p tcp -d 188.178.222.138 --sport 22 -o eth0 -m state --state ESTABLISHED -j ACCEPT
+sudo iptables -A INPUT -i lo -j ACCEPT
+sudo iptables -A OUTPUT -o lo -j ACCEPT
+sudo iptables -I OUTPUT -o eth0 -d 0.0.0.0/0 -j ACCEPT
+sudo iptables -I INPUT -i eth0 -m state --state ESTABLISHED,RELATED -j ACCEPT
+sudo iptables -A INPUT -i eth1 -j ACCEPT
+sudo iptables -A OUTPUT -o eth1 -j ACCEPT
+sudo iptables -P INPUT DROP
+sudo iptables -P OUTPUT DROP
+sudo iptables -P FORWARD DROP
+```
+Gem firewall opsætningen
+```
+sudo apt-get install iptables-persistent
+```
+Hvis du ændrer i firewall opsætningen så brug kommandoerne:
+```
+iptables-restore < /etc/iptables/rules.v4
+ip6tables-save > /etc/iptables/rules.v6
+```
+### gluster
+Installer gluster:
+    apt-get install glusterfs-server
+
+# Loadbalancing
 Opret en ubuntu server hos DigitalOcean region ams2 og private network
 ```
 apt-get install haproxy
@@ -89,8 +135,8 @@ sudo apt-get install iptables-persistent
 iptables-restore < /etc/iptables/rules.v4
 ip6tables-save > /etc/iptables/rules.v6
 ```
-## Application
-# TileStream
+# Application
+## TileStream
 TileStream kræver node.js version 0.8
 ```
 curl https://raw.githubusercontent.com/creationix/nvm/v0.16.0/install.sh | bash
