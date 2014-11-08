@@ -319,6 +319,7 @@ Opret admin database og sikkerhed så det kun er admin brugere som kan se og ret
     curl -X PUT http://localhost:5984/admin/_security -d '{ "admins": { "names": [ ], "roles": [ "_admin"  ] }, "members": { "names": [ ], "roles": [ "_admin" ] }}' -u admin:password
 
 Opret www database og sikkerhed så det kun er admin brugere som kan rette.
+
     curl -X PUT http://localhost:5984/www -u admin:password
     curl -X PUT http://localhost:5984/www/_security -d '{ "admins": { "names": [ ], "roles": [ "_admin" ] }, "members": { "names": [ ], "roles": [ ] }}' -u admin:password
 
