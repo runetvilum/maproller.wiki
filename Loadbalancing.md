@@ -316,7 +316,11 @@ Test sammenkobling af noder:
 Opret admin database og sikkerhed så det kun er admin brugere som kan se og rette data.
 
     curl -X PUT http://localhost:5984/admin -u admin:password
-    curl -X PUT http://localhost:5984/admin/_security -u admin:password -d '{ "admins": { "names": [ ], "roles": [ "_admin"  ] }, "members": { "names": [  ], "roles": [ "_admin" ] }}'
+    curl -X PUT http://localhost:5984/admin/_security -d '{ "admins": { "names": [ ], "roles": [ "_admin"  ] }, "members": { "names": [ ], "roles": [ "_admin" ] }}' -u admin:password
+
+Opret www database og sikkerhed så det kun er admin brugere som kan rette.
+    curl -X PUT http://localhost:5984/www -u admin:password
+    curl -X PUT http://localhost:5984/www/_security -d '{ "admins": { "names": [ ], "roles": [ "_admin" ] }, "members": { "names": [ ], "roles": [ ] }}' -u admin:password
 
 # Proxy
 Der oprettes to servere så der er en failover, proxy1 og proxy2 med ubuntu 14.10 x64.
