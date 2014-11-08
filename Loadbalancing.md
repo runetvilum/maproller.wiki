@@ -264,7 +264,7 @@ Tilføj name på serveren og udskift monster med din egen secret.
 # (specified using -sname) or it can by fully qualified (-name).  There can be
 # no communication between nodes running with the -sname flag and those running
 # with the -name flag.
--name bigcouch@bigcouch1.kosgis.dk
+-name bigcouch@bigcouch1
 
 # All nodes must share the same magic cookie for distributed Erlang to work.
 # Comment out this line if you synchronized the cookies by other means (using
@@ -305,12 +305,18 @@ Genstart BigCouch:
 
 Tilføj node 2 og 3 til node 1:
 
-    curl -X PUT http://localhost:5986/nodes/bigcouch@bigcouch2.kosgis.dk -d {}
-    curl -X PUT http://localhost:5986/nodes/bigcouch@bigcouch3.kosgis.dk -d {}
+    curl -X PUT http://localhost:5986/nodes/bigcouch@bigcouch2 -d {}
+    curl -X PUT http://localhost:5986/nodes/bigcouch@bigcouch3 -d {}
 
 Test sammenkobling af noder:
 
     curl -X GET http://localhost:5984/_membership
+
+## Forbered web administation
+Opret admin database og sikkerhed så det kun er admin brugere som kan se og rette data.
+
+    curl -X PUT http://localhost:5984/admin -u admin:password
+    curl -X PUT http://localhost:5984/admin/_security -u admin:password -d '{ "admins": { "names": [ ], "roles": [ "_admin"  ] }, "members": { "names": [  ], "roles": [ "_admin" ] }}'
 
 # Proxy
 Der oprettes to servere så der er en failover, proxy1 og proxy2 med ubuntu 14.10 x64.
