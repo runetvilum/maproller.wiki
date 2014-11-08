@@ -233,6 +233,16 @@ Hvis du ændrer i firewall opsætningen så brug kommandoerne:
 iptables-restore < /etc/iptables/rules.v4
 ip6tables-save > /etc/iptables/rules.v6
 ```
+Opret navne på servere
+
+    nano /etc/hosts
+
+### /etc/hosts
+```
+xxx.xxx.xxx bigcouch1.kosgis.dk bigcouch1
+xxx.xxx.xxx bigcouch2.kosgis.dk bigcouch2
+xxx.xxx.xxx bigcouch3.kosgis.dk bigcouch3
+```
 ## BigCouch
 Installer BigCouch
 ```
@@ -246,7 +256,7 @@ Rediger konfigurations filer.
 
     nano /opt/bigcouch/etc/vm.args
 
-Tilføj den private ip-adresse på serveren og udskift monster med din egen secret.
+Tilføj name på serveren og udskift monster med din egen secret.
 
 ### /opt/bigcouch/etc/vm.args
 ```
@@ -254,7 +264,7 @@ Tilføj den private ip-adresse på serveren og udskift monster med din egen secr
 # (specified using -sname) or it can by fully qualified (-name).  There can be
 # no communication between nodes running with the -sname flag and those running
 # with the -name flag.
--name bigcouch@private_ip
+-name bigcouch@bigcouch1.kosgis.dk
 
 # All nodes must share the same magic cookie for distributed Erlang to work.
 # Comment out this line if you synchronized the cookies by other means (using
@@ -295,7 +305,8 @@ Genstart BigCouch:
 
 Tilføj node 2 og 3 til node 1:
 
-    curl -X PUT http://localhost:5986/nodes/bigcouch@private_ip -d {}
+    curl -X PUT http://localhost:5986/nodes/bigcouch@bigcouch2.kosgis.dk -d {}
+    curl -X PUT http://localhost:5986/nodes/bigcouch@bigcouch3.kosgis.dk -d {}
 
 Test sammenkobling af noder:
 
