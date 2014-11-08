@@ -297,6 +297,10 @@ Tilføj node 2 og 3 til node 1:
 
     curl -X PUT http://localhost:5986/nodes/bigcouch@private_ip -d {}
 
+Test sammenkobling af noder:
+
+    curl -X GET http://localhost:5984/_membership
+
 # Proxy
 Der oprettes to servere så der er en failover, proxy1 og proxy2 med ubuntu 14.10 x64.
 
