@@ -19,8 +19,8 @@
 * bigcouch1.kosgis.dk
 * bigcouch2.kosgis.dk
 * bigcouch3.kosgis.dk
-* mbtiles1.kosgis.dk
-* mbtiles2.kosgis.dk
+* tilestream1.kosgis.dk
+* tilestream2.kosgis.dk
 
 Aller servere oprettes som udgangspunkt hos DigitalOcean i region ams2 (Amsterdam 2) image type $20/mo med private network enabled og ssh key: addin.dk
 
@@ -77,14 +77,14 @@ Opret navne på servere
 
 ### /etc/hosts
 ```
-xxx.xxx.xxx mbtiles1.kosgis.dk mbtiles1
-xxx.xxx.xxx mbtiles2.kosgis.dk mbtiles2
+xxx.xxx.xxx tilestream1.kosgis.dk tilestream1
+xxx.xxx.xxx tilestream2.kosgis.dk tilestream2
 ```
-Opret forbindelse fra mbtiles1 til mbtiles2:
+Opret forbindelse fra tilestream1 til tilestream2:
 
-    gluster peer probe mbtiles2
+    gluster peer probe tilestream2
 
-Check status fra mbtiles2
+Check status fra tilestream2
 
     gluster peer status
 
@@ -94,7 +94,7 @@ Opret bibliotek til at dele filer:
 
 Opret forbindelse:
 
-    sudo gluster volume create volume1 replica 2 transport tcp mbtiles1:/gluster-storage mbtiles2:/gluster-storage force
+    sudo gluster volume create volume1 replica 2 transport tcp tilestream1:/gluster-storage tilestream2:/gluster-storage force
 
 Start volume1:
 
@@ -104,25 +104,25 @@ Opret et mount sted på begge servere:
  
     mkdir /mnt/gluster
 
-Test mount på server mbtiles1:
+Test mount på server tilestream1:
 
-    mount -t glusterfs mbtiles1:/volume1 /mnt/gluster
+    mount -t glusterfs tilestream1:/volume1 /mnt/gluster
 
-Test mount på server mbtiles2:
+Test mount på server tilestream2:
 
-    mount -t glusterfs mbtiles2:/volume1 /mnt/gluster
+    mount -t glusterfs tilestream2:/volume1 /mnt/gluster
 
 Automount ved genstart af serveren:
 
     nano /etc/fstab
 
-### /etc/fstab (mbtiles1)
+### /etc/fstab (tilestream1)
 
-    mbtiles1:/volume1 /mnt/gluster glusterfs defaults,_netdev 0 0
+    tilestream1:/volume1 /mnt/gluster glusterfs defaults,_netdev 0 0
 
-### /etc/fstab (mbtiles2)
+### /etc/fstab (tilestream2)
 
-    mbtiles2:/volume1 /mnt/gluster glusterfs defaults,_netdev 0 0
+    tilestream2:/volume1 /mnt/gluster glusterfs defaults,_netdev 0 0
 
 > ### Automount virker i ubuntu 14.10, men skal hackes lidt 14.04 og 12.04
 ```
@@ -155,7 +155,7 @@ nano config.json
 ### tilestream/config.json
 ```
 {
-  "host": ["*.tilestream.kosgis.dk"],
+  "host": ["*.data.kosgis.dk"],
   "tilePort": 8888,
   "uiPort": 8888,
   "tiles": "/mnt/gluster/tiles",
