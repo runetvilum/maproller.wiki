@@ -383,7 +383,7 @@ start on stopped networking
 stop on runlevel [016]
 limit nofile 1000000 1000000
 script
-  chdir /root/nodejs/maprolelr-api
+  chdir /root/nodejs/maproller-api
   NODE_ENV=production exec node ./index.js --config=config.json  
 end script
 ```
