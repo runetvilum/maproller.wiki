@@ -337,14 +337,14 @@ Opdater systemet:
     apt-get update
     apt-get upgrade
 
-Opret navne på servere
+Opret navne på servere med de private ip-adresser:
 
     nano /etc/hosts
 
 ### /etc/hosts
 ```
-xxx.xxx.xxx mbtiles1
-xxx.xxx.xxx mbtiles2
+xxx.xxx.xxx tilestream1
+xxx.xxx.xxx tilestream2
 xxx.xxx.xxx bigcouch1
 xxx.xxx.xxx bigcouch2
 xxx.xxx.xxx bigcouch3
