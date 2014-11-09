@@ -348,6 +348,28 @@ Kopier script:
     cd maproller-api
     npm install
 
+Ret konfiguration
+
+    nano config.json
+
+Ret transport, porte og passwords
+
+### /root/nodejs/maproller-api/config.json
+```
+{
+    "transport": {
+        "host": "localhost",
+        "ignoreTLS": true
+    },
+    "user": "admin:password",
+    "port5986": "5986",
+    "port5984": "5984",
+    "kms": {
+        "login": "login",
+        "password": "password"
+    }
+}
+```
 # Proxy
 Der oprettes to servere så der er en failover, proxy1 og proxy2 med ubuntu 14.10 x64.
 
