@@ -329,6 +329,21 @@ Opret www database og sikkerhed så det kun er admin brugere som kan rette.
     curl -X PUT http://localhost:5984/www -u admin:password
     curl -X PUT http://localhost:5984/www/_security -d '{ "admins": { "names": [ ], "roles": [ "_admin" ] }, "members": { "names": [ ], "roles": [ ] }}' -u admin:password
 
+## node.js api webservices
+Installer node.js version 0.10.33
+```
+curl https://raw.githubusercontent.com/creationix/nvm/v0.16.0/install.sh | bash
+source ~/.profile
+nvm install 0.10.33
+```
+
+Opret bibliotek:
+
+    mkdir node
+    cd node
+    mkdir couchdb-api
+
+Kopier script
 # Proxy
 Der oprettes to servere så der er en failover, proxy1 og proxy2 med ubuntu 14.10 x64.
 
