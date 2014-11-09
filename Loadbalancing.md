@@ -347,6 +347,7 @@ Kopier script:
     git clone http://github.com/runetvilum/maproller-api.git
     cd maproller-api
     npm install
+    npm install ejs
 
 Ret konfiguration
 
