@@ -28,6 +28,12 @@ Password ændres på alle servere:
 
     passwd
 
+Timezone ændres på alle servere:
+
+    dpkg-reconfigure tzdata
+
+Vælg Europe og derefter Copenhagen
+
 # MBTiles cluster
 Vi vil lagre MBTiles redundant på to servere.
 Der oprettes to servere mbiles1 og mbtiles2 med backup enabled på mbtiles2. Der vælges ubuntu 14.10 x64.
@@ -326,6 +332,11 @@ Opret www database og sikkerhed så det kun er admin brugere som kan rette.
 # Proxy
 Der oprettes to servere så der er en failover, proxy1 og proxy2 med ubuntu 14.10 x64.
 
+Opdater systemet:
+
+    apt-get update
+    apt-get upgrade
+
 Opret navne på servere
 
     nano /etc/hosts
@@ -501,8 +512,14 @@ Gem firewall opsætningen
 ```
 sudo apt-get install iptables-persistent
 ```
-Hvis du ændrer i firewall opsætningen så brug kommandoerne:
+Hvis du ændrer i firewall opsætningen så gem ændringerne med kommandoerne:
+```
+iptables-save > /etc/iptables/rules.v4
+ip6tables-save > /etc/iptables/rules.v6
+```
+Firewall opsætningen kan restores med kommandoerne:
 ```
 iptables-restore < /etc/iptables/rules.v4
-ip6tables-save > /etc/iptables/rules.v6
+ip6tables-restore < /etc/iptables/rules.v6
+
 ```
