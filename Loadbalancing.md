@@ -339,11 +339,15 @@ nvm install 0.10.33
 
 Opret bibliotek:
 
-    mkdir node
-    cd node
-    mkdir couchdb-api
+    mkdir nodejs
+    cd nodejs
 
-Kopier script
+Kopier script:
+
+    git clone http://github.com/runetvilum/maproller-api.git
+    cd maproller-api
+    npm install
+
 # Proxy
 Der oprettes to servere så der er en failover, proxy1 og proxy2 med ubuntu 14.10 x64.
 
