@@ -368,17 +368,65 @@ Ret transport, porte og passwords
 ```
 {
     "transport": {
-        "host": "localhost",
-        "ignoreTLS": true
+        "host": "send.one.com",
+        "auth": {
+            "user": "username",
+            "pass": "password"
+        }
     },
-    "user": "admin:password",
-    "port5986": "5986",
-    "port5984": "5984",
+    "couchdb": {
+        "user": "admin",
+        "password": "password",
+        "port5986": "5986",
+        "port5984": "5984"
+    },
     "kms": {
-        "login": "login",
+        "user": "username",
         "password": "password"
     }
 }
+
+eller
+
+{
+    "transport": {
+        "host": "localhost",
+        "ignoreTLS": true
+    },
+    "couchdb": {
+        "user": "admin",
+        "password": "password",
+        "port5986": "5986",
+        "port5984": "5984"
+    },
+    "kms": {
+        "user": "username",
+        "password": "password"
+    }
+}
+
+eller
+
+{
+    "transport": {
+        "service": "Gmail",
+        "auth": {
+            "user": "username",
+            "pass": "password"
+        }
+    },
+    "couchdb": {
+        "user": "admin",
+        "password": "password",
+        "port5986": "5986",
+        "port5984": "5984"
+    },
+    "kms": {
+        "user": "username",
+        "password": "password"
+    }
+}
+
 ```
 Automatisk start af script ved genstart af server:
 
