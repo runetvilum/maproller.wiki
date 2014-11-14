@@ -453,6 +453,42 @@ Opdater systemet:
     apt-get update
     apt-get upgrade
 
+## Firewall
+Tillad adgang på port 80 og kun ssh adgang fra din ip-adresse (udskift myip med din ip-adresse).
+```
+sudo iptables -P INPUT ACCEPT
+sudo iptables -P OUTPUT ACCEPT
+sudo iptables -P FORWARD ACCEPT
+sudo iptables -F
+sudo iptables -A INPUT -p tcp -s myip --dport 22 -i eth0 -j ACCEPT
+sudo iptables -A OUTPUT -p tcp -d myip --sport 22 -o eth0 -m state --state ESTABLISHED -j ACCEPT
+sudo iptables -A INPUT -i lo -j ACCEPT
+sudo iptables -A OUTPUT -o lo -j ACCEPT
+sudo iptables -I OUTPUT -o eth0 -d 0.0.0.0/0 -j ACCEPT
+sudo iptables -I INPUT -i eth0 -m state --state ESTABLISHED,RELATED -j ACCEPT
+sudo iptables -A INPUT -i eth0 -p tcp --dport 80 -m state --state NEW,ESTABLISHED -j ACCEPT
+sudo iptables -A OUTPUT -o eth0 -p tcp --sport 80 -m state --state ESTABLISHED -j ACCEPT
+sudo iptables -A INPUT -i eth1 -j ACCEPT
+sudo iptables -A OUTPUT -o eth1 -j ACCEPT
+sudo iptables -P INPUT DROP
+sudo iptables -P OUTPUT DROP
+sudo iptables -P FORWARD DROP
+```
+Gem firewall opsætningen
+```
+sudo apt-get install iptables-persistent
+```
+Hvis du ændrer i firewall opsætningen så gem ændringerne med kommandoerne:
+```
+iptables-save > /etc/iptables/rules.v4
+ip6tables-save > /etc/iptables/rules.v6
+```
+Firewall opsætningen kan restores med kommandoerne:
+```
+iptables-restore < /etc/iptables/rules.v4
+ip6tables-restore < /etc/iptables/rules.v6
+```
+
 Opret navne på servere med de private ip-adresser:
 
     nano /etc/hosts
@@ -562,40 +598,3 @@ HAProxy starter automisk ved genstart.
 For at Starte HAProxy manuelt
 
     service haproxy start
-
-## Firewall
-Tillad adgang på port 80 og kun ssh adgang fra din ip-adresse (udskift myip med din ip-adresse).
-```
-sudo iptables -P INPUT ACCEPT
-sudo iptables -P OUTPUT ACCEPT
-sudo iptables -P FORWARD ACCEPT
-sudo iptables -F
-sudo iptables -A INPUT -p tcp -s myip --dport 22 -i eth0 -j ACCEPT
-sudo iptables -A OUTPUT -p tcp -d myip --sport 22 -o eth0 -m state --state ESTABLISHED -j ACCEPT
-sudo iptables -A INPUT -i lo -j ACCEPT
-sudo iptables -A OUTPUT -o lo -j ACCEPT
-sudo iptables -I OUTPUT -o eth0 -d 0.0.0.0/0 -j ACCEPT
-sudo iptables -I INPUT -i eth0 -m state --state ESTABLISHED,RELATED -j ACCEPT
-sudo iptables -A INPUT -i eth0 -p tcp --dport 80 -m state --state NEW,ESTABLISHED -j ACCEPT
-sudo iptables -A OUTPUT -o eth0 -p tcp --sport 80 -m state --state ESTABLISHED -j ACCEPT
-sudo iptables -A INPUT -i eth1 -j ACCEPT
-sudo iptables -A OUTPUT -o eth1 -j ACCEPT
-sudo iptables -P INPUT DROP
-sudo iptables -P OUTPUT DROP
-sudo iptables -P FORWARD DROP
-```
-Gem firewall opsætningen
-```
-sudo apt-get install iptables-persistent
-```
-Hvis du ændrer i firewall opsætningen så gem ændringerne med kommandoerne:
-```
-iptables-save > /etc/iptables/rules.v4
-ip6tables-save > /etc/iptables/rules.v6
-```
-Firewall opsætningen kan restores med kommandoerne:
-```
-iptables-restore < /etc/iptables/rules.v4
-ip6tables-restore < /etc/iptables/rules.v6
-
-```
