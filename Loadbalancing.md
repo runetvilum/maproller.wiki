@@ -445,6 +445,16 @@ script
   NODE_ENV=production exec node ./index.js --config=config.json  
 end script
 ```
+
+Start api service:
+
+    start mparoller-api
+
+På én af serverne:
+
+    npm install -g grunt-cli
+    grunt
+
 # Proxy
 Der oprettes to servere så der er en failover, proxy1 og proxy2 med ubuntu 14.10 x64.
 
