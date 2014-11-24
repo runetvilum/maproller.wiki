@@ -428,17 +428,21 @@ På én af serverne:
     apt-get update
     apt-get install glusterfs-client
 
-Opret et mount sted på begge servere:
+Opret et mount sted på alle tre servere:
  
     mkdir /mnt/gluster
 
-Test mount på server tilestream1:
+Test mount:
 
     mount -t glusterfs tilestream1:/volume1 /mnt/gluster
 
-Test mount på server tilestream2:
+Opret bibliotek:
 
-    mount -t glusterfs tilestream2:/volume1 /mnt/gluster
+    mkdir /mnt/gluster/tiles
+
+Test at biblioteket kan ses på de andre servere:
+
+    ls /mnt/gluster
 
 Automount ved genstart af serveren:
 
