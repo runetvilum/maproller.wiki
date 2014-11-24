@@ -424,6 +424,7 @@ På én af serverne:
 ## Mount tilestream
 
     apt-get install python-software-properties
+    add-apt-repository ppa:semiosis/ubuntu-glusterfs-3.5
     apt-get update
     apt-get install glusterfs-client
 
