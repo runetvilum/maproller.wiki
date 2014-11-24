@@ -102,42 +102,6 @@ Start volume1:
 
     gluster volume start volume1
 
-Opret et mount sted på begge servere:
- 
-    mkdir /mnt/gluster
-
-Test mount på server tilestream1:
-
-    mount -t glusterfs tilestream1:/volume1 /mnt/gluster
-
-Test mount på server tilestream2:
-
-    mount -t glusterfs tilestream2:/volume1 /mnt/gluster
-
-Automount ved genstart af serveren:
-
-    nano /etc/fstab
-
-### /etc/fstab (tilestream1)
-
-    tilestream1:/volume1 /mnt/gluster glusterfs defaults,_netdev 0 0
-
-### /etc/fstab (tilestream2)
-
-    tilestream2:/volume1 /mnt/gluster glusterfs defaults,_netdev 0 0
-
-> ### Automount virker i ubuntu 14.10, men skal hackes lidt 14.04 og 12.04
-```
-nano /etc/init/mounting-glusterfs.conf
-```
-### /etc/init/mounting-glusterfs.conf (Ubuntu 12)
-```
-exec start wait-for-state WAIT_FOR=static-network-up WAITER=mounting-glusterfs
-```
-### /etc/init/mounting-glusterfs.conf (Ubuntu 14)
-```
-exec start wait-for-state WAIT_FOR=networking WAITER=mounting-glusterfs-$MOUNTPOINT
-```
 
 ## TileStream
 TileStream kræver node.js version 0.8
@@ -456,6 +420,45 @@ På én af serverne:
 
     npm install -g grunt-cli
     grunt
+
+## Mount tilestream
+
+    apt-get install python-software-properties
+    apt-get update
+    apt-get install glusterfs-client
+
+Opret et mount sted på begge servere:
+ 
+    mkdir /mnt/gluster
+
+Test mount på server tilestream1:
+
+    mount -t glusterfs tilestream1:/volume1 /mnt/gluster
+
+Test mount på server tilestream2:
+
+    mount -t glusterfs tilestream2:/volume1 /mnt/gluster
+
+Automount ved genstart af serveren:
+
+    nano /etc/fstab
+
+### /etc/fstab
+
+    tilestream1:/volume1 /mnt/gluster glusterfs defaults,_netdev 0 0
+
+> ### Automount virker i ubuntu 14.10, men skal hackes lidt 14.04 og 12.04
+```
+nano /etc/init/mounting-glusterfs.conf
+```
+### /etc/init/mounting-glusterfs.conf (Ubuntu 12)
+```
+exec start wait-for-state WAIT_FOR=static-network-up WAITER=mounting-glusterfs
+```
+### /etc/init/mounting-glusterfs.conf (Ubuntu 14)
+```
+exec start wait-for-state WAIT_FOR=networking WAITER=mounting-glusterfs-$MOUNTPOINT
+```
 
 # Proxy
 Der oprettes to servere så der er en failover, proxy1 og proxy2 med ubuntu 14.10 x64.
