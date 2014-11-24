@@ -124,7 +124,7 @@ nano config.json
   "host": ["*.data.kosgis.dk"],
   "tilePort": 8888,
   "uiPort": 8888,
-  "tiles": "/mnt/gluster/tiles",
+  "tiles": "/gluster-storage/tiles",
   "subdomains": "a,b,c"
 }
 ```
