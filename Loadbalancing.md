@@ -69,6 +69,8 @@ ip6tables-save > /etc/iptables/rules.v6
 ## gluster
 Installer gluster:
 
+    add-apt-repository ppa:semiosis/ubuntu-glusterfs-3.5
+    apt-get update
     apt-get install glusterfs-server
 
 Opret navne på servere
