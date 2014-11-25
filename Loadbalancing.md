@@ -464,6 +464,33 @@ exec start wait-for-state WAIT_FOR=static-network-up WAITER=mounting-glusterfs
 ```
 exec start wait-for-state WAIT_FOR=networking WAITER=mounting-glusterfs-$MOUNTPOINT
 ```
+## ElasticSearch
+
+    wget -qO - http://packages.elasticsearch.org/GPG-KEY-elasticsearch | sudo apt-key add -
+
+Add the following to your /etc/apt/sources.list to enable the repository
+
+    deb http://packages.elasticsearch.org/elasticsearch/1.4/debian stable main
+
+Run apt-get update and the repository is ready for use. You can install it with :
+
+    apt-get update && apt-get install elasticsearch
+
+Oracle JDK
+    sudo add-apt-repository ppa:webupd8team/java
+    sudo apt-get update
+    sudo apt-get install oracle-java7-installer
+
+Vælg Oracle version
+    
+    update-alternatives --config java
+
+Test version    
+    java -version
+
+Installer CouchDB plugin:
+
+    /usr/share/elasticsearch/bin/plugin -install elasticsearch/elasticsearch-river-couchdb/2.4.1
 
 # Proxy
 Der oprettes to servere så der er en failover, proxy1 og proxy2 med ubuntu 14.10 x64.
