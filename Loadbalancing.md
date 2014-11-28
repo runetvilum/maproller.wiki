@@ -487,11 +487,21 @@ Vælg Oracle version
     update-alternatives --config java
 
 Test version    
+
     java -version
 
 Installer CouchDB plugin:
 
     /usr/share/elasticsearch/bin/plugin -install elasticsearch/elasticsearch-river-couchdb/2.4.1
+
+Ret konfiguration
+
+    nano /etc/elasticsearch/elasticsearch.yml
+
+Start som en service:
+
+    sudo update-rc.d elasticsearch defaults 95 10
+    sudo /etc/init.d/elasticsearch start
 
 # Proxy
 Der oprettes to servere så der er en failover, proxy1 og proxy2 med ubuntu 14.10 x64.
