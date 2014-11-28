@@ -477,6 +477,7 @@ Run apt-get update and the repository is ready for use. You can install it with 
     apt-get update && apt-get install elasticsearch
 
 Oracle JDK
+
     sudo add-apt-repository ppa:webupd8team/java
     sudo apt-get update
     sudo apt-get install oracle-java7-installer
