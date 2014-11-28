@@ -498,6 +498,9 @@ Ret konfiguration
 
     nano /etc/elasticsearch/elasticsearch.yml
 
+    node.name: "elasticsearch1"
+    network.host: _eth1:ipv4_
+
 Start som en service:
 
     sudo update-rc.d elasticsearch defaults 95 10
