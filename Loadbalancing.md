@@ -11,6 +11,11 @@
                     | TileStream | | TileStream |
     MBTiles cluster |     1      | |     2      |
                     |____________| |____________|
+                     _______________   _______________
+                    | elasticsearch | | Elasticsearch |
+    Elasticsearch   |       1       | |       2       |
+    cluster         |_______________| |_______________|
+
 # Servers
 * proxy1.kosgis.dk
 * proxy2.kosgis.dk
@@ -21,6 +26,8 @@
 * bigcouch3.kosgis.dk
 * tilestream1.kosgis.dk
 * tilestream2.kosgis.dk
+* elasticsearch1.kosgis.dk
+* elasticsearch2.kosgis.dk
 
 Aller servere oprettes som udgangspunkt hos DigitalOcean i region ams2 (Amsterdam 2) image type $20/mo med private network enabled og ssh key: addin.dk
 
@@ -33,6 +40,90 @@ Timezone ændres på alle servere:
     dpkg-reconfigure tzdata
 
 Vælg Europe og derefter Copenhagen
+
+# ElasticSearch
+
+## Firewall
+Tillad kun ssh adgang fra din ip-adresse (udskift myip med din ip-adresse).
+```
+sudo iptables -P INPUT ACCEPT
+sudo iptables -P OUTPUT ACCEPT
+sudo iptables -P FORWARD ACCEPT
+sudo iptables -F
+sudo iptables -A INPUT -p tcp -s myip --dport 22 -i eth0 -j ACCEPT
+sudo iptables -A OUTPUT -p tcp -d myip --sport 22 -o eth0 -m state --state ESTABLISHED -j ACCEPT
+sudo iptables -A INPUT -i lo -j ACCEPT
+sudo iptables -A OUTPUT -o lo -j ACCEPT
+sudo iptables -I OUTPUT -o eth0 -d 0.0.0.0/0 -j ACCEPT
+sudo iptables -I INPUT -i eth0 -m state --state ESTABLISHED,RELATED -j ACCEPT
+sudo iptables -A INPUT -i eth1 -j ACCEPT
+sudo iptables -A OUTPUT -o eth1 -j ACCEPT
+sudo iptables -P INPUT DROP
+sudo iptables -P OUTPUT DROP
+sudo iptables -P FORWARD DROP
+```
+Gem firewall opsætningen
+```
+sudo apt-get install iptables-persistent
+```
+Hvis du ændrer i firewall opsætningen så brug kommandoerne:
+```
+iptables-restore < /etc/iptables/rules.v4
+ip6tables-save > /etc/iptables/rules.v6
+```
+
+    nano /etc/hosts
+    10.129.xxx.yyy proxy.kosgis.dk proxy
+    10.129.xxx.yyy proxy.kosgis.dk proxy
+    10.129.xxx.yyy elasticsearch1.kosgis.dk elasticsearch1
+    10.129.xxx.yyy elasticsearch2.kosgis.dk elasticsearch2
+
+    wget -qO - http://packages.elasticsearch.org/GPG-KEY-elasticsearch | sudo apt-key add -
+
+Add the following to your /etc/apt/sources.list to enable the repository
+
+    nano /etc/apt/sources.list
+    deb http://packages.elasticsearch.org/elasticsearch/1.4/debian stable main
+
+Run apt-get update and the repository is ready for use. You can install it with :
+
+    apt-get update && apt-get install elasticsearch
+
+Oracle JDK
+
+    sudo add-apt-repository ppa:webupd8team/java
+    sudo apt-get update
+    sudo apt-get install oracle-java8-installer
+
+Vælg Oracle version
+    
+    update-alternatives --config java
+
+Test version    
+
+    java -version
+
+Installer CouchDB plugin:
+
+    /usr/share/elasticsearch/bin/plugin -install elasticsearch/elasticsearch-river-couchdb/2.4.1
+
+Installer head plugin:
+
+    /usr/share/elasticsearch/bin/plugin --install mobz/elasticsearch-head
+Ret konfiguration
+
+    nano /etc/elasticsearch/elasticsearch.yml
+
+    node.name: "elasticsearch1"
+    network.host: _eth1:ipv4_
+    discovery.zen.ping.multicast.enabled: false
+    discovery.zen.ping.unicast.hosts: ["elasticsearch1:9300", "elasticsearch2:9300"]
+
+Start som en service:
+
+    sudo update-rc.d elasticsearch defaults 95 10
+    sudo /etc/init.d/elasticsearch start
+
 
 # MBTiles cluster
 Vi vil lagre MBTiles redundant på to servere.
@@ -464,47 +555,6 @@ exec start wait-for-state WAIT_FOR=static-network-up WAITER=mounting-glusterfs
 ```
 exec start wait-for-state WAIT_FOR=networking WAITER=mounting-glusterfs-$MOUNTPOINT
 ```
-## ElasticSearch
-
-    wget -qO - http://packages.elasticsearch.org/GPG-KEY-elasticsearch | sudo apt-key add -
-
-Add the following to your /etc/apt/sources.list to enable the repository
-
-    deb http://packages.elasticsearch.org/elasticsearch/1.4/debian stable main
-
-Run apt-get update and the repository is ready for use. You can install it with :
-
-    apt-get update && apt-get install elasticsearch
-
-Oracle JDK
-
-    sudo add-apt-repository ppa:webupd8team/java
-    sudo apt-get update
-    sudo apt-get install oracle-java7-installer
-
-Vælg Oracle version
-    
-    update-alternatives --config java
-
-Test version    
-
-    java -version
-
-Installer CouchDB plugin:
-
-    /usr/share/elasticsearch/bin/plugin -install elasticsearch/elasticsearch-river-couchdb/2.4.1
-
-Ret konfiguration
-
-    nano /etc/elasticsearch/elasticsearch.yml
-
-    node.name: "elasticsearch1"
-    network.host: _eth1:ipv4_
-
-Start som en service:
-
-    sudo update-rc.d elasticsearch defaults 95 10
-    sudo /etc/init.d/elasticsearch start
 
 # Proxy
 Der oprettes to servere så der er en failover, proxy1 og proxy2 med ubuntu 14.10 x64.
@@ -561,6 +611,8 @@ xxx.xxx.xxx tilestream2
 xxx.xxx.xxx bigcouch1
 xxx.xxx.xxx bigcouch2
 xxx.xxx.xxx bigcouch3
+xxx.xxx.xxx elasticsearch1
+xxx.xxx.xxx elasticsearch2
 ```
 
 Installer HAProxy:
@@ -639,6 +691,9 @@ defaults
 frontend http
         bind *:80
         use_backend api if { path_beg /api }
+        use_backend elasticsearch if { path_beg /es }
+        acl tilestream hdr_dom(Host) -i tilestream.data.kosgis.dk
+        use_backend tilestream if tilestream
         default_backend couchdb
 
 backend api
@@ -652,6 +707,16 @@ backend couchdb
         server bigcouch1 bigcouch1:5984 check inter 5s
         server bigcouch2 bigcouch2:5984 check inter 5s
         server bigcouch3 bigcouch3:5984 check inter 5s
+
+backend tilestream
+        reqirep ^Host: Host:\ 127.0.0.1
+        server tilestream1 tilestream1:8888 check inter 5s
+        server tilestream2 tilestream2:8888 check inter 5s
+
+backend elasticsearch
+        reqrep ^([^\ :]*)\ /es[/]?(.*)   \1\ /\2
+        server elasticsearch1 elasticsearch1:9200 check inter 5s
+        server elasticsearch2 elasticsearch2:9200 check inter 5s
 ```
 
 HAProxy starter automisk ved genstart.
