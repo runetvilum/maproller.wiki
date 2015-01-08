@@ -133,3 +133,12 @@ Brug filezilla til at kopier matrikel font til /usr/share/fonts/truetype/matrike
 List alle fonte
 
     python -c "from mapnik import FontEngine as e;print '\n'.join(e.instance().face_names())"
+
+#Matrikelkort
+https://www.digitalocean.com/community/tutorials/how-to-install-and-use-postgresql-on-ubuntu-14-04
+```
+sudo -i -u postgres
+createdb matrikel
+psql -d matrikel -c "CREATE EXTENSION postgis;"
+```
+ctrl+d logout
