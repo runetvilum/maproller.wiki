@@ -1,3 +1,8 @@
+#timezone
+    dpkg-reconfigure tzdata
+vælg europe og derefter copenhagen
+hvis timezone forkert i postgres:
+    update ejerlav set published = published - interval '6 hour';
 #Pakker
 ```
 apt-get install git
