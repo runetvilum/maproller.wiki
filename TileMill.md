@@ -126,7 +126,7 @@ sudo iptables -P FORWARD DROP
 ```
 
 #Font
-kopier matrikel font til /usr/share/fonts/matrikel
+Brug filezilla til at kopier matrikel font til /usr/share/fonts/truetype/matrikel
 
     fc-cache -f -v
 
