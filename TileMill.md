@@ -124,3 +124,10 @@ sudo iptables -P INPUT DROP
 sudo iptables -P OUTPUT DROP
 sudo iptables -P FORWARD DROP
 ```
+
+#Font
+kopier matrikel font til /usr/share/fonts/matrikel
+    fc-cache -f -v
+
+List alle fonte
+    python -c "from mapnik import FontEngine as e;print '\n'.join(e.instance().face_names())"
