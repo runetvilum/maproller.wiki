@@ -15,7 +15,9 @@
                     | elasticsearch | | Elasticsearch |
     Elasticsearch   |       1       | |       2       |
     cluster         |_______________| |_______________|
-
+                     ___________
+    Email           |   email   |
+                    |___________|
 # Servers
 * proxy1.kosgis.dk
 * proxy2.kosgis.dk
@@ -28,6 +30,7 @@
 * tilestream2.kosgis.dk
 * elasticsearch1.kosgis.dk
 * elasticsearch2.kosgis.dk
+* email.kosgis.dk
 
 Aller servere oprettes som udgangspunkt hos DigitalOcean i region ams2 (Amsterdam 2) image type $20/mo med private network enabled og ssh key: addin.dk
 
