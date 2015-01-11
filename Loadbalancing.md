@@ -82,8 +82,8 @@ ip6tables-save > /etc/iptables/rules.v6
     nano /etc/hosts
     10.129.xxx.yyy proxy.kosgis.dk proxy
     10.129.xxx.yyy proxy.kosgis.dk proxy
-    10.129.xxx.yyy elasticsearch1.kosgis.dk elasticsearch1
-    10.129.xxx.yyy elasticsearch2.kosgis.dk elasticsearch2
+    10.129.xxx.yyy tilestream1.kosgis.dk tilestream1
+    10.129.xxx.yyy tilestream2.kosgis.dk tilestream2
 
 
 # ElasticSearch
