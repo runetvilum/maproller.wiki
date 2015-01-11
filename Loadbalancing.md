@@ -136,6 +136,7 @@ Opret bibliotek:
 
 Kopier script:
 
+    apt-get install -y git build-essential
     git clone http://github.com/runetvilum/maproller-api.git
     cd maproller-api
     npm install
