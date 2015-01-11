@@ -85,6 +85,42 @@ ip6tables-save > /etc/iptables/rules.v6
     10.129.xxx.yyy tilestream1.kosgis.dk tilestream1
     10.129.xxx.yyy tilestream2.kosgis.dk tilestream2
 
+Opret et mount sted på alle tre servere:
+ 
+    mkdir /mnt/gluster
+
+Test mount:
+
+    mount -t glusterfs tilestream1:/volume1 /mnt/gluster
+
+Opret bibliotek:
+
+    mkdir /mnt/gluster/tiles
+
+Test at biblioteket kan ses på de andre servere:
+
+    ls /mnt/gluster
+
+Automount ved genstart af serveren:
+
+    nano /etc/fstab
+
+### /etc/fstab
+
+    tilestream1:/volume1 /mnt/gluster glusterfs defaults,_netdev 0 0
+
+> ### Automount virker i ubuntu 14.10, men skal hackes lidt 14.04 og 12.04
+```
+nano /etc/init/mounting-glusterfs.conf
+```
+### /etc/init/mounting-glusterfs.conf (Ubuntu 12)
+```
+exec start wait-for-state WAIT_FOR=static-network-up WAITER=mounting-glusterfs
+```
+### /etc/init/mounting-glusterfs.conf (Ubuntu 14)
+```
+exec start wait-for-state WAIT_FOR=networking WAITER=mounting-glusterfs-$MOUNTPOINT
+```
 
 # ElasticSearch
 
