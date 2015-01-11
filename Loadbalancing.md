@@ -214,19 +214,19 @@ eller
 ```
 Automatisk start af script ved genstart af server:
 
-    nano /etc/init/maproller-api.conf
+    nano /etc/init/follow.conf
 
-### /etc/init/maproller-api.conf
+### /etc/init/follow.conf
 ```
-# maproller-api.conf
-description "api web service for maproller"
+# follow.conf
+start on (started networking)
+stop on shutdown
+respawn
+description "email service for maproller"
 env PATH=/root/.nvm/v0.10.33/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-start on stopped networking
-stop on runlevel [016]
-limit nofile 1000000 1000000
 script
   chdir /root/nodejs/maproller-api
-  NODE_ENV=production exec node ./index.js --config=config.json  
+  NODE_ENV=production exec node ./index2.js --config=config.json
 end script
 ```
 
@@ -691,6 +691,7 @@ env PATH=/root/.nvm/v0.10.33/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/b
 start on stopped networking
 stop on runlevel [016]
 limit nofile 1000000 1000000
+respawn
 script
   chdir /root/nodejs/maproller-api
   NODE_ENV=production exec node ./index.js --config=config.json  
