@@ -121,6 +121,118 @@ exec start wait-for-state WAIT_FOR=static-network-up WAITER=mounting-glusterfs
 ```
 exec start wait-for-state WAIT_FOR=networking WAITER=mounting-glusterfs-$MOUNTPOINT
 ```
+## node.js api webservices
+Installer node.js version 0.10.33
+```
+curl https://raw.githubusercontent.com/creationix/nvm/v0.16.0/install.sh | bash
+source ~/.profile
+nvm install 0.10.33
+```
+
+Opret bibliotek:
+
+    mkdir nodejs
+    cd nodejs
+
+Kopier script:
+
+    git clone http://github.com/runetvilum/maproller-api.git
+    cd maproller-api
+    npm install
+    npm install ejs
+
+Ret konfiguration
+
+    nano config.json
+
+Ret transport, porte og passwords
+
+### /root/nodejs/maproller-api/config.json
+```
+{
+    "transport": {
+        "host": "send.one.com",
+        "auth": {
+            "user": "username",
+            "pass": "password"
+        }
+    },
+    "couchdb": {
+        "user": "admin",
+        "password": "password",
+        "port5986": "5986",
+        "port5984": "5984"
+    },
+    "kms": {
+        "user": "username",
+        "password": "password"
+    }
+}
+
+eller
+
+{
+    "transport": {
+        "host": "localhost",
+        "ignoreTLS": true
+    },
+    "couchdb": {
+        "user": "admin",
+        "password": "password",
+        "port5986": "5986",
+        "port5984": "5984"
+    },
+    "kms": {
+        "user": "username",
+        "password": "password"
+    }
+}
+
+eller
+
+{
+    "transport": {
+        "service": "Gmail",
+        "auth": {
+            "user": "username",
+            "pass": "password"
+        }
+    },
+    "couchdb": {
+        "user": "admin",
+        "password": "password",
+        "port5986": "5986",
+        "port5984": "5984"
+    },
+    "kms": {
+        "user": "username",
+        "password": "password"
+    }
+}
+
+```
+Automatisk start af script ved genstart af server:
+
+    nano /etc/init/maproller-api.conf
+
+### /etc/init/maproller-api.conf
+```
+# maproller-api.conf
+description "api web service for maproller"
+env PATH=/root/.nvm/v0.10.33/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+start on stopped networking
+stop on runlevel [016]
+limit nofile 1000000 1000000
+script
+  chdir /root/nodejs/maproller-api
+  NODE_ENV=production exec node ./index.js --config=config.json  
+end script
+```
+
+Start api service:
+
+    start mparoller-api
+
 
 # ElasticSearch
 
