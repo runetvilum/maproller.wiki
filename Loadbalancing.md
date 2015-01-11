@@ -232,7 +232,7 @@ end script
 
 Start api service:
 
-    start mparoller-api
+    start follow
 
 
 # ElasticSearch
@@ -700,7 +700,7 @@ end script
 
 Start api service:
 
-    start mparoller-api
+    start maproller-api
 
 På én af serverne:
 
