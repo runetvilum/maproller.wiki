@@ -6,7 +6,8 @@ ionic browser add crosswalk
 ionic plugin add org.apache.cordova.camera org.apache.cordova.file-transfer https://github.com/christocracy/cordova-plugin-background-geolocation.git org.apache.cordova.network-information
 cordova plugin add https://github.com/EddyVerbruggen/LaunchMyApp-PhoneGap-Plugin.git --variable URL_SCHEME=rfs
 #CordovaBridge
-else if (defaultValue != null && defaultValue.startsWith("gap_init:")) {
+```
+         else if (defaultValue != null && defaultValue.startsWith("gap_init:")) {
             // Protect against random iframes being able to talk through the bridge.
             // Trust only file URLs and the start URL's domain.
             // The extra origin.startsWith("http") is to protect against iframes with data: having "" as origin.
@@ -24,3 +25,4 @@ else if (defaultValue != null && defaultValue.startsWith("gap_init:")) {
             }
             return "";
         }
+```
