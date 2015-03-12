@@ -33,3 +33,7 @@ opret en fil platforms/android/ant.properties
 
     key.store=/Users/runetvilum/Development/addin.dk
     key.alias=addin.dk
+
+Herefter build
+    cordova build android --release
+
