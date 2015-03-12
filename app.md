@@ -30,5 +30,6 @@ cordova plugin add https://github.com/EddyVerbruggen/LaunchMyApp-PhoneGap-Plugin
 #Build release
 ##Android
 opret en fil platforms/android/ant.properties
+
     key.store=/Users/runetvilum/Development/addin.dk
     key.alias=addin.dk
