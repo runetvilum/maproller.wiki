@@ -38,3 +38,4 @@ Herefter build
 
     cordova build android --release
 
+https://blog.nraboy.com/2014/09/signing-apache-cordova-android-app-release/
