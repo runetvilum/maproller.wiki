@@ -35,5 +35,6 @@ opret en fil platforms/android/ant.properties
     key.alias=addin.dk
 
 Herefter build
+
     cordova build android --release
 
