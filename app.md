@@ -4,6 +4,7 @@ cd myApp
 ionic platform add ios android
 ionic browser add crosswalk
 ionic plugin add org.apache.cordova.camera org.apache.cordova.file-transfer https://github.com/christocracy/cordova-plugin-background-geolocation.git org.apache.cordova.network-information
+cordova plugin add https://github.com/brodysoft/Cordova-SQLitePlugin.git
 cordova plugin add https://github.com/EddyVerbruggen/LaunchMyApp-PhoneGap-Plugin.git --variable URL_SCHEME=rfs
 #CordovaBridge
 ```
@@ -26,3 +27,8 @@ cordova plugin add https://github.com/EddyVerbruggen/LaunchMyApp-PhoneGap-Plugin
             return "";
         }
 ```
+#Build release
+##Android
+opret en fil platforms/android/ant.properties
+    key.store=/Users/runetvilum/Development/addin.dk
+    key.alias=addin.dk
