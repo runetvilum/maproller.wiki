@@ -276,8 +276,8 @@ ip6tables-save > /etc/iptables/rules.v6
 
 Add the following to your /etc/apt/sources.list to enable the repository
 
-    nano /etc/apt/sources.list
-    deb http://packages.elasticsearch.org/elasticsearch/1.4/debian stable main
+    echo "deb http://packages.elastic.co/elasticsearch/1.6/debian stable main" | sudo tee -a /etc/apt/sources.list.d/elasticsearch-1.6.list
+
 
 Run apt-get update and the repository is ready for use. You can install it with :
 
@@ -299,11 +299,16 @@ Test version
 
 Installer CouchDB plugin:
 
-    /usr/share/elasticsearch/bin/plugin -install elasticsearch/elasticsearch-river-couchdb/2.4.1
+    /usr/share/elasticsearch/bin/plugin -install elasticsearch/elasticsearch-river-couchdb/2.6.0
 
 Installer head plugin:
 
     /usr/share/elasticsearch/bin/plugin --install mobz/elasticsearch-head
+
+Start som en service:
+
+    sudo update-rc.d elasticsearch defaults 95 10
+
 Ret konfiguration
 
     nano /etc/elasticsearch/elasticsearch.yml
@@ -312,10 +317,15 @@ Ret konfiguration
     network.host: _eth1:ipv4_
     discovery.zen.ping.multicast.enabled: false
     discovery.zen.ping.unicast.hosts: ["elasticsearch1:9300", "elasticsearch2:9300"]
+    bootstrap.mlockall: true
 
-Start som en service:
+    nano /etc/default/elasticsearch
 
-    sudo update-rc.d elasticsearch defaults 95 10
+    ES_HEAP_SIZE=4g
+    MAX_LOCKED_MEMORY=unlimited
+
+Start
+    
     sudo /etc/init.d/elasticsearch start
 
 
